@@ -17,7 +17,7 @@ _业务无关的基础库项目_
 
 本项目主要封装和具体业务无关的技术支撑组件，包括：
 
-1. Teleware.Foundation.Core
+1. [Teleware.Foundation.Core](teleware.foundation.core)
 
     主要技术相关组件接口定义以及常用辅助类
 
