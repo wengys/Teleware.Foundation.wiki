@@ -8,7 +8,7 @@ _主要技术相关组件接口定义以及常用辅助类_
 
 ### Data
 
-本命名空间主要定义[仓储模式](https://www.martinfowler.com/eaaCatalog/repository.html)与[工作单元模式](https://www.martinfowler.com/eaaCatalog/unitOfWork.html)
+本命名空间主要定义[仓储模式](https://www.martinfowler.com/eaaCatalog/repository.html)与[工作单元模式](https://www.martinfowler.com/eaaCatalog/unitOfWork.html)相关接口
 
 主要类/接口:
 
@@ -16,7 +16,8 @@ _主要技术相关组件接口定义以及常用辅助类_
 1. IRepository 表示一个仓储
 1. IRepositoryQuery 表示一个用于只读直接查询仓储中子对象的仓储访问器
 1. ICRUDRepository 表示最常用的，具有CRUD功能的仓储
-1. IUnitOfWorkCoordinator 表示一个工作单元协调器，用于协调多个工作单元共同工作(然而目前没有计划实现[2PC](http://blog.csdn.net/shenlan211314/article/details/7283948))
+1. IUnitOfWorkCoordinator 表示一个工作单元协调器，用于协调多个工作单元共同工作
+1. UnitOFWorkCoordinator IUnitOfWorkCoordinator的默认实现，需要注意的是，目前没有计划实现[2PC](http://blog.csdn.net/shenlan211314/article/details/7283948)，而是简单按顺序提交各个工作单元
 
 ### Domain
 
@@ -42,7 +43,7 @@ _主要技术相关组件接口定义以及常用辅助类_
 
 * 其他
 
-    1. IIdGenerator 表示一个Id生成器
+    1. IIdGenerator 表示一个Id生成器，为实体Id的生成提供了公共接口
 
 #### 领域事件
 
@@ -107,22 +108,49 @@ containerBuilder.RegisterType<ASubRemovedEventHandler>()
 
 完成注册后，工作单元将保证在提交前所有的领域事件都由相应的处理器处理
 
+__针对EF6后端的Repository实现，删除聚合根内的领域对象时（如上例中`RemoveSub`方法），将执行delete操作（而不是默认的将外键update为null）__
 
-# 后面的还没写
+## Exceptions
+
+本命名空间主要定义异常相关类型/辅助方法
+
+主要类/接口:
+
+1. BusinessException 业务异常基类，表示一个业务上的异常
+1. ClientNoticeableException 客户端业务异常基类，约定此类异常的`Message`信息客户可见
+1. HttpClientNoticeableException Http客户端业务异常基类，约定异常的`Message`信息客户可见，且Response的状态码将被设置为此异常的`StatusCode`，
 
 ## Assertion
+
+本命名空间主要包含断言相关辅助类
+
+__针对外部传入的值（尤其用户输入），断言越早越好，否则错误扩散后将难以排查__
+
+过去，我们这么检查NullReferenceException
+```csharp
+Foo a = ReadFooInput();
+// ...
+if( a == null ) {
+    throw new AssertingException("Foo is null");
+}
+var bar = a.Bar;
+// ...
+```
+现在，我们可以这么写
+```csharp
+var bar = ReadFooInput()
+    .ShouldNotDefault("Foo is null")
+    .Bar;
+```
+其他相关辅助方法，参见代码/智能提示
+
+# 后面的还没写
 
 ## Caching
 
 ## Collections
 
-
-
 ## Diagnostics
-
-
-
-## Exceptions
 
 ## Hosting
 
