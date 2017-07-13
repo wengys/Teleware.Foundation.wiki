@@ -366,6 +366,7 @@ Task<int>[] tasks = GetTaskAsyncs();
 Task<int[]> oneBigAllResultsTask = tasks.ToTask();
 int[] values = await oneBigAllResultsTask; // 不用一个个任务await过去了
 ```
+
 ## Util
 
 本命名空间中存放杂七杂八中的杂七杂八的玩意
