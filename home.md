@@ -33,11 +33,11 @@ _业务无关的基础库项目_
 
 1. Teleware.Foundation.Hosting.Application
 
-    控制台以及传统Asp.net项目的`IEnvironment`实现
+    控制台以及传统Asp.net项目的`IEnvironment`实现，参见[运行环境相关](http://10.0.7.69:8585/wengys/Teleware.Foundation2/wikis/teleware.foundation.core#hosting)
 
 1. Teleware.Foundation.Hosting.AspNetCore
 
-    控制台以及传统Asp.net项目的`IEnvironment`实现
+    控制台以及传统Asp.net项目的`IEnvironment`实现，参见[运行环境相关]
 
 1. Teleware.Foundation.Serialization.Serializers.Json
 
