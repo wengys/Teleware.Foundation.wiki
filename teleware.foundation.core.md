@@ -2,6 +2,92 @@
 
 _主要技术相关组件接口定义以及常用辅助类_
 
+## 运行环境相关
+
+运行环境涉及Hosting命名空间下相关类/接口
+
+### Hosting
+
+本命名空间主要定义运行环境相关接口
+
+运行环境指的是当前程序运行时所在的（开发、准备发布、发布等）环境。不同环境下程序有不同的配置（甚至不同的行为）。此概念请参考[Asp.net core Environments说明](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/environments)
+
+主要类/接口：
+
+1. IEnvironment
+    
+    提供当前执行环境相关信息
+
+1. EnvironmentName
+
+    常用环境名
+
+1. EnvironmentExtensions
+
+    IEnvironment相关扩展方法
+
+IEnvironment有以下两个实现：
+
+1. Teleware.Foundation.Hosting.AspNetCore
+
+    基于Asp.net core的环境（对Asp.net core下IHostingEnvironment的简单包装）
+
+1. Teleware.Foundation.Hosting.Application
+
+    Console、Asp.net用实现（模仿Asp.net core下IHostingEnvironment实现，也通过环境变量`ASPNETCORE_ENVIRONMENT`配置）
+
+下面以一个虚拟的FooService为例子，演示环境的使用方式
+
+获取当前程序目录（控制台下为exe所在目录，Asp.net下为bin目录）：
+```csharp
+class FooService
+{
+    private readonly IEnvironment _environment;
+
+    public FooService(IEnvironment environment)
+    {
+        // 构造函数注入IEnvironment实例
+        _environment = environment;
+    }
+
+    public Recipe LoadRecipe()
+    {
+        // 假设当前目录下有一份神奇菜谱recipe.txt, _environment.ContentRootPath 返回当前目录
+        var recipePath = Path.Combine(_environment.ContentRootPath, "recipe.txt");
+        var recipeContent = File.ReadAllText(recipePath);
+        return Recipe.FromContent(recipeContent);
+    }
+}
+```
+
+通过当前程序环境切换功能（IsDevelopment为IEnvironment上的扩展方法）
+```csharp
+class FooService
+{
+    private readonly IEnvironment _environment;
+    private readonly ILogger<FooService> _logger;
+
+    public FooService(IEnvironment environment, ILogger<FooService> logger)
+    {
+        // 构造函数注入IEnvironment实例
+        _environment = environment;
+        _logger = logger;
+    }
+
+    /// <summary>
+    /// 记录用户隐私（调试用）
+    /// </summary>
+    /// <param name="ue"></param>
+    public void LogUserPrivacyInfo(UserEvent ue)
+    {
+        if (_environment.IsDevelopment()) // 没有人希望Production环境下还把用户的隐私记录下来
+        {
+            _logger.Debug(0, ue.ToString());
+        }
+    }
+}
+```
+
 ## 数据访问相关
 
 数据访问主要涉及Data和Domain命名空间下相关类/接口
@@ -12,12 +98,31 @@ _主要技术相关组件接口定义以及常用辅助类_
 
 主要类/接口:
 
-1. IUnitOfWork 表示一个工作单元
-1. IRepository 表示一个仓储
-1. IRepositoryQuery 表示一个用于只读直接查询仓储中子对象的仓储访问器
-1. ICRUDRepository 表示最常用的，具有CRUD功能的仓储
-1. IUnitOfWorkCoordinator 表示一个工作单元协调器，用于协调多个工作单元共同工作
-1. UnitOFWorkCoordinator IUnitOfWorkCoordinator的默认实现，需要注意的是，目前没有计划实现[2PC](http://blog.csdn.net/shenlan211314/article/details/7283948)，而是简单按顺序提交各个工作单元
+1. IUnitOfWork
+
+    表示一个工作单元
+
+1. IRepository
+
+    表示一个仓储
+
+1. IRepositoryQuery
+
+    表示一个用于只读直接查询仓储中子对象的仓储访问器
+
+1. ICRUDRepository
+
+    表示最常用的，具有CRUD功能的仓储
+
+1. IUnitOfWorkCoordinator
+
+    表示一个工作单元协调器，用于协调多个工作单元共同工作
+
+1. UnitOFWorkCoordinator
+
+    IUnitOfWorkCoordinator的默认实现
+
+    _需要注意的是，目前没有计划实现[2PC](http://blog.csdn.net/shenlan211314/article/details/7283948)，而是简单按顺序提交各个工作单元_
 
 ### Domain
 
@@ -26,7 +131,6 @@ _主要技术相关组件接口定义以及常用辅助类_
 主要类/接口:
 
 * 领域模型相关
-
     1. IEntity 表示一个实体
     1. IValueType 表示一个值类型
     1. IAggregateRoot 表示一个聚合根
@@ -34,7 +138,6 @@ _主要技术相关组件接口定义以及常用辅助类_
     1. AbstractEntity 实体基类
 
 * 领域事件相关
-
     1. IDomainEvent 描述一个领域事件
     1. IDomainEventHandler 描述一个领域事件处理器
     1. DomainEventPostBox 领域事件邮箱
@@ -42,7 +145,6 @@ _主要技术相关组件接口定义以及常用辅助类_
     1. EntityCreatedEvent、EntityRemovedEvent、EntityUpdatedEvent 默认的实体新增删除修改事件
 
 * 其他
-
     1. IIdGenerator 表示一个Id生成器，为实体Id的生成提供了公共接口
 
 #### 领域事件
@@ -110,7 +212,13 @@ containerBuilder.RegisterType<ASubRemovedEventHandler>()
 
 __针对EF6后端的Repository实现，删除聚合根内的领域对象时（如上例中`RemoveSub`方法），将执行delete操作（而不是默认的将外键update为null）__
 
-## Exceptions
+## 异常与检查相关
+
+异常主要涉及Exceptions命名空间下相关类型/辅助方法
+
+检查相关主要涉及Assertion命名空间下一系列的扩展方法
+
+### Exceptions
 
 本命名空间主要定义异常相关类型/辅助方法
 
@@ -120,7 +228,7 @@ __针对EF6后端的Repository实现，删除聚合根内的领域对象时（�
 1. ClientNoticeableException 客户端业务异常基类，约定此类异常的`Message`信息客户可见
 1. HttpClientNoticeableException Http客户端业务异常基类，约定异常的`Message`信息客户可见，且Response的状态码将被设置为此异常的`StatusCode`，
 
-## Assertion
+### Assertion
 
 本命名空间主要包含断言相关辅助类
 
@@ -138,11 +246,12 @@ var bar = a.Bar;
 ```
 现在，我们可以这么写
 ```csharp
+using Teleware.Foundation.Assertion
 var bar = ReadFooInput()
     .ShouldNotDefault("Foo is null")
     .Bar;
 ```
-其他相关辅助方法，参见代码/智能提示
+所有扩展方法均为`Should*`格式，其他相关辅助方法，参见代码/智能提示
 
 # 后面的还没写
 
@@ -152,7 +261,7 @@ var bar = ReadFooInput()
 
 ## Diagnostics
 
-## Hosting
+
 
 ## Options
 
