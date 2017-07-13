@@ -253,20 +253,182 @@ var bar = ReadFooInput()
 ```
 所有扩展方法均为`Should*`格式，其他相关辅助方法，参见代码/智能提示
 
-# 后面的还没写
+## 其他
+
+杂七杂八的一堆东西
 
 ## Caching
 
+本命名空间定义缓存相关接口
+
+主要接口：
+
+1. ICacheProvider
+
+    本地缓存
+
+未来可能增加远程缓存支持
+
 ## Collections
+
+本命名空间定义集合相关扩展方法以及辅助类
+
+主要类/接口：
+
+1. GeneralEqualityComparer
+    
+    IEqualityComparer的默认实现
+
+1. EnumerableExtensions
+
+    IEnumerable扩展
+
+例子：
+
+集合根据特定属性去重：
+```csharp
+List<Foo> foos = GetFoos();
+var uniqueFoos = foos.Distinct(new GeneralEqualityComparer<Foo, string>(f => f.Name)); // 根据Name属性去重
+```
+
+集合分组：
+```csharp
+List<Foo> foos = GetFoos();
+IEnumerable<IEnumerable<Foo>> fooPartitions = foos.PartitionBy(10); // 10个一组
+```
 
 ## Diagnostics
 
+本命名空间定义调试相关接口
 
+主要类/接口：
+
+1. ILogger&lt;TClass&gt;
+1. ILoggerFactory
+
+    主要用于无法通过类型得到loggerName的环境
+
+1. ElapseTimeEvaluator
+
+    Stopwatch的封装
+
+例子：
+
+打印执行时间
+```csharp
+using (ElapseTimeEvaluator.EvaluateUsedTime((time)=>_logger.Debug(0,$"耗时: {time}")))
+{
+    // 需要性能调优等的代码
+}
+```
 
 ## Options
 
+本命名空间定义常用配置实体类
+
+主要类：
+
+1. DatabaseOptions
+
+    数据库连接配置
+
+__约定：所有的配置实体均放置在*.Options命名空间下，类名以Options结尾__
+
 ## Serialization
+
+本命名空间定义对象序列化相关接口
+
+主要接口：
+
+1. IObjectSerializer
+
+    定义一个对象序列化器
 
 ## Threading.Tasks
 
+本命名空间定义Task相关扩展方法/辅助类
+
+主要类/接口：
+
+1. AsyncTaskWrapper
+
+    将基于回调的异步调用包装为基于Task的异步任务
+
+1. TaskExtensions
+
+    Task操作相关扩展
+
+例子：
+
+将一系列异步
+```csharp
+Task<int>[] tasks = GetTaskAsyncs();
+Task<int[]> oneBigAllResultsTask = tasks.ToTask();
+int[] values = await oneBigAllResultsTask; // 不用一个个任务await过去了
+```
 ## Util
+
+本命名空间中存放杂七杂八中的杂七杂八的玩意
+
+主要类/接口：
+
+1. MathExtensions
+
+    数学相关扩展，主要有：
+    
+    * `ToFixed` 四舍五入小数到特定位数
+
+1. Objects
+
+    对象相关帮助类，主要有：
+
+    * `IsDefault` 检查对象是否为默认值（类是否为null，结构体是否为空）
+
+1. Paths
+
+    路径相关帮助类，主要有：
+
+    * `GetAbsoluteFilePath` 根据相对路径获取绝对路径
+
+1. Strings
+
+    字符串相关帮助类，主要有：
+
+    * `TruncateLeft` 从左向右截断字符串
+    * `TruncateRight` 从右向左截断字符串
+
+1. Units
+
+    单位相关帮助类，主要有：
+
+    * `ToHectare` 平方米转公顷
+    * `ToMu` 平方米转亩
+    * `MuToSquareMeter` 亩转平方米转
+
+1. ObjectConverter
+
+    类型转换器，统一类型转换入口，解决AutoMapper之类的类型转换配置散落在项目各个角落问题
+
+    例子：
+
+    转换对象Foo为Bar
+    ```csharp
+    Foo singleFoo = GetFoo();
+    IEnumerable<Foo> foos = GetFoos();
+    IQueryable<Foo> fooQuery = QueryFoo();
+
+    var bar = converter.Convert(singleFoo).To<Bar>(); // 单个对象
+    var bars = converter.Convert(foos).To<Bar>(); // IEnumerable
+    var barQuery = converter.Convert(fooQuery).To<Bar>(); // IQueryable
+    ```
+
+    转换对象Foo为Bar
+    ```csharp
+    Foo singleFoo = GetFoo();
+    Bar existingBar = GetBar();
+    converter.Convert(singleFoo).To<Bar>(existingBar); // 将singleFoo的值填充到existingBar中
+    ```
+
+1. AbstractObjectConverterConfigFatory
+
+    类型转换配置工厂，方便实现类型转换配置
