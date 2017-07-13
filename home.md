@@ -71,6 +71,10 @@ _业务无关的基础库项目_
 
 1. Teleware.Foundation.AspNetCore.MVC.Filters[TBD]
 
+## 模块引入
+
+约定各个模块的Module类（如Teleware.Foundation.Core.Module）为autofac注册模块，使用模块时，在autofac中注册此模块即可
+
 ## 主要第三方组件
 
 1. [autofac](https://autofac.org/)
