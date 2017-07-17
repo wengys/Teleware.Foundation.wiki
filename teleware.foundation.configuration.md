@@ -101,6 +101,8 @@ Json配置文件均存放于启动配置中指定的`Configuration:Configuration
 }
 ```
 
+_控制台项目中，需要将配置文件复制到输出目录，最简单的方法是在VS中， 配置文件的属性"复制到输出目录"设置为"如果较新则复制"_
+
 ### Consul键值对源
 
 Consul为分布式键值对/服务发现服务，参见[Consul官网](https://www.consul.io/)
