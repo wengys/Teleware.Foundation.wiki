@@ -21,7 +21,7 @@ _业务无关的基础库项目_
 
     主要技术相关组件接口定义以及常用辅助类
 
-1. Teleware.Foundation.Configuration
+1. [Teleware.Foundation.Configuration](teleware.foundation.configuration)
 
     基于microsoft.extensions.options的配置信息读取，支持
     * JSON格式的配置文件
