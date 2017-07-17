@@ -134,3 +134,14 @@ Consul为分布式键值对/服务发现服务，参见[Consul官网](https://ww
         }
     }
     ```
+
+1. 在使用配置处，注入IOptionsSnapshot&lt;SomeOptions&gt;。如：
+    ```csharp
+    public class SomeService //确保此类也由Autofac创建实例
+    {
+        public SomeService(IOptionsSnapshot<DatabaseOptions> dbOptions) // 通过构造函数注入DatabaseOptions
+        {
+            // ...
+        }
+    }
+    ```
