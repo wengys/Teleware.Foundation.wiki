@@ -113,7 +113,7 @@ Consul为分布式键值对/服务发现服务，参见[Consul官网](https://ww
 
 如以数据库配置为例，项目名为Test，当前环境为Production，则Consul中需要增加以下键值对
 
-![Consul键值对截图](teleware.foundation.configuration\1.png)
+![Consul键值对截图](teleware.foundation.configuration/1.png)
 
 ### 读取运行时配置
 
