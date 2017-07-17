@@ -376,32 +376,27 @@ int[] values = await oneBigAllResultsTask; // 不用一个个任务await过去�
 1. MathExtensions
 
     数学相关扩展，主要有：
-    
     * `ToFixed` 四舍五入小数到特定位数
 
 1. Objects
 
     对象相关帮助类，主要有：
-
     * `IsDefault` 检查对象是否为默认值（类是否为null，结构体是否为空）
 
 1. Paths
 
     路径相关帮助类，主要有：
-
     * `GetAbsoluteFilePath` 根据相对路径获取绝对路径
 
 1. Strings
 
     字符串相关帮助类，主要有：
-
     * `TruncateLeft` 从左向右截断字符串
     * `TruncateRight` 从右向左截断字符串
 
 1. Units
 
     单位相关帮助类，主要有：
-
     * `ToHectare` 平方米转公顷
     * `ToMu` 平方米转亩
     * `MuToSquareMeter` 亩转平方米转
