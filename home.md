@@ -27,7 +27,7 @@ _业务无关的基础库项目_
     * JSON格式的配置文件
     * Consul分布式配置文件服务
 
-1. [Teleware.Foundation.Diagnostics.Loggers.NLog](teleware.foundation.diagnostics.loggers.nlog.md)
+1. [Teleware.Foundation.Diagnostics.Loggers.NLog](teleware.foundation.diagnostics.loggers.nlog)
 
     基于NLog的日志实现
 
@@ -43,7 +43,7 @@ _业务无关的基础库项目_
 
     基于Newtonsoft.Json的`IObjectSerializer`实现，参见[序列化/反序列化对象](teleware.foundation.core#Serialization)
 
-1. [Teleware.Foundation.Serialization.Serializers.Compress](teleware.foundation.serialization.serializers.compress.md)
+1. [Teleware.Foundation.Serialization.Serializers.Compress](teleware.foundation.serialization.serializers.compress)
 
     基于DeflateStream的`IObjectSerializer`包装，将其他`IObjectSerializer`实现类的结果压缩/解压
 
