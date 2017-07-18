@@ -344,6 +344,18 @@ __约定：所有的配置实体均放置在*.Options命名空间下，类名以
 
     定义一个对象序列化器
 
+例子：
+
+序列化/反序列化对象
+```csharp
+IObjectSerializer serializer = ... // 默认由autofac解析具体实现
+Foo foo = GetFoo();
+var serializer  =lt.Resolve<IObjectSerializer>(); // 序列化为byte数据
+var bytes = serializer.SerializeObject(foo);
+// var stream = serializer.SerializeObjectToStream(foo); // 也可以直接序列化为流
+var deserialized = serializer.DeserializeObject<Foo>(bytes);
+```
+
 ## Threading.Tasks
 
 本命名空间定义Task相关扩展方法/辅助类
