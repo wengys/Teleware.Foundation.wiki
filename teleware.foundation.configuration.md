@@ -33,7 +33,7 @@ _配置管理_
 
 1. BootupConfigurationProvider
 
-    默认启动配置源实现，读取运行目录（[参见此处](Teleware.Foundation2/wikis/teleware.foundation.core#hosting)）下 __bootup.json（必要）__ 以及 __bootup.{env.EnvironmentName}.json（可选）__ 配置文件。
+    默认启动配置源实现，读取运行目录（[参见此处](teleware.foundation.core#hosting)）下 __bootup.json（必要）__ 以及 __bootup.{env.EnvironmentName}.json（可选）__ 配置文件。
 
     bootup.json中包括以下信息：
 
@@ -76,7 +76,7 @@ var container = containerBuilder.Build();
 
     _由于需要与Asp.net core环境解耦，故而此处直接向Autofac注册配置实体_
 
-1. Microsoft.Extensions.Options.IOptionsSnapshot (来自 Microsoft.Extensions.Options 包)
+1. Microsoft.Extensions.Options.IOptionsSnapshot（来自 Microsoft.Extensions.Options 包）
 
     用于获取配置实体用
 

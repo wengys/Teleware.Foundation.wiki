@@ -171,7 +171,7 @@ class ARootEntity : AbstractRootEntity
     public void RemoveSub(ASubEntity sub)
     {
         this.Subs.Remove(sub);
-        this.GetEventPostBox().Post(new ASubRemovedEvent(this,sub)); // 投递自定义的删除事件
+        this.GetEventPostBox().Post(new ASubRemovedEvent(this, sub)); // 投递自定义的删除事件
         this.GetEventPostBox().Post(new EntityRemovedEvent(sub)); // 投递默认删除事件
     }
 }

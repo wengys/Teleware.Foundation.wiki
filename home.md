@@ -47,7 +47,7 @@ _业务无关的基础库项目_
 
     基于DeflateStream的`IObjectSerializer`包装，将其他`IObjectSerializer`实现类的结果压缩/解压
 
-1. Teleware.Foundation.Data.EntityFramework
+1. [Teleware.Foundation.Data.EntityFramework](teleware.foundation.data.entityframework)
 
     基于EF6的数据层相关接口实现，不基于任何特定数据库
 

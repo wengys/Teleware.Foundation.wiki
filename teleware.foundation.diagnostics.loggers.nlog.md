@@ -3,7 +3,7 @@
 _基于NLog的日志实现_
 
 * NLog介绍，参见[NLog官网](http://nlog-project.org/)
-* 日志相关接口，参见[相关接口说明](Teleware.Foundation/wiki/teleware.foundation.core#diagnostics)
+* 日志相关接口，参见[相关接口说明](teleware.foundation.core#diagnostics)
 
 ## NLog配置文件
 
