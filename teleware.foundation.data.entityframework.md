@@ -4,7 +4,7 @@ _基于EF6的数据层相关接口实现，不基于任何特定数据库_
 
 ## 概述
 
-本库中主要实现了[Teleware.Foundation.Core.Data](teleware.foundation.core#Data)中相关接口
+本库中主要实现了[Teleware.Foundation.Core.Data](../teleware.foundation.core#data)中相关接口
 
 ## 实现的接口
 
@@ -56,6 +56,6 @@ _基于EF6的数据层相关接口实现，不基于任何特定数据库_
 
 针对仓储模式特点，在删除与聚合根关联的实体时，将确保关联实体在数据库层面也被删除。具体工作原理如下：
 
-1. 删除时请确保[EntityRemovedEvent事件被投递](teleware.foundation.core#Domain)
+1. 删除时请确保[EntityRemovedEvent事件被投递](../teleware.foundation.core#domain)
 1. `EntityRemovedEventHandler`检查`EntityRemovedEvent`所指向的实体，在EF中标记此实体被删除
 1. 在EF提交变更时，此实体将一并被删除
