@@ -265,7 +265,7 @@ var bar = ReadFooInput()
 
 1. ICacheProvider
 
-    本地缓存
+    本地缓存接口
 
 未来可能增加远程缓存支持
 

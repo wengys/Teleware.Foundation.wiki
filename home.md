@@ -53,15 +53,15 @@ _业务无关的基础库项目_
 
 1. Teleware.Foundation.Data.EntityFramework.Oracle
 
-    Teleware.Foundation.Data.EntityFramework的Oracle数据库适配
+    Teleware.Foundation.Data.EntityFramework的Oracle数据库适配，参见[Teleware.Foundation.Data.EntityFramework依赖说明](./teleware.foundation.data.entityframework#%E4%BE%9D%E8%B5%96)
 
-1. Teleware.Foundation.Data.Extensions.Oracle
+1. [Teleware.Foundation.Data.Extensions.Oracle](teleware.foundation.data.extensions.oracle)
 
     Oracle相关数据库扩展方法（主要用于获取连接，直接操作Oracle数据库）
 
 1. Teleware.Foundation.Caching.CacheProviders.Memory
 
-    基于内存的缓存支持
+    基于内存的缓存实现，参见[ICacheProvider](./teleware.foundation.core#caching)
 
 1. Teleware.Foundation.AspNet.WebApi.Filters
 
